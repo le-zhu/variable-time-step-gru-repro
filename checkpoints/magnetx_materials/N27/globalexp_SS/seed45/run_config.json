@@ -1,0 +1,28 @@
+{
+  "id": "magnetx_materials:N27:globalexp_SS:seed45",
+  "collection": "magnetx_materials",
+  "material": "N27",
+  "variant": "globalexp",
+  "paper_name": "RateGRU-GE",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 45,
+  "lr12": 0.001,
+  "lr3": 0.02,
+  "best_epoch": 83,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.07707279096925,
+    0.08122347765258632,
+    15.910181593925932,
+    18.419189432462037,
+    0.026148567564490778,
+    0.026148567564490778
+  ],
+  "validation_full_mean": 0.038246098586656965,
+  "holdout_suffix_mean": 0.038184328006893815,
+  "is_seed_selected": true,
+  "sha256": "ba2129b5a54beb4af69d6c6d6a1918b21dea72a613d25ca2ba6fe35ee1af22f6"
+}

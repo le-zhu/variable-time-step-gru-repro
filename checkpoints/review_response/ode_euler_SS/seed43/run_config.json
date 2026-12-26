@@ -1,0 +1,28 @@
+{
+  "id": "review_response:ode_euler_SS:seed43",
+  "collection": "review_response",
+  "material": "N87",
+  "variant": "ode_euler",
+  "paper_name": "ODE-RNN (Euler-1)",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 43,
+  "lr12": 0.001,
+  "lr3": 0.015,
+  "best_epoch": 56,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.01846492611661848,
+    0.01846492611661848
+  ],
+  "validation_full_mean": 0.0560653674786262,
+  "holdout_suffix_mean": 0.05483719259116453,
+  "is_seed_selected": true,
+  "sha256": "359b5032dd1e07671bac86a0d92be43f1d18f7a755eddc2319b1c09e24b33c90"
+}

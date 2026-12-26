@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "lr3": 0.03,
+  "best_validation": 0.04326019124153774,
+  "best_epoch": 78,
+  "stopped_epoch": 90,
+  "rollback": {
+    "phase": 3,
+    "epoch": 8,
+    "restored_epoch": 4,
+    "old_lr": 0.029999999329447746,
+    "new_lr": 0.014999999664723873
+  },
+  "group": "seed43/fixed_fixed",
+  "seed": 43,
+  "model": "fixed",
+  "scheme": "fixed",
+  "material": "N87",
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592334177400632,
+    15.141145035565673,
+    18.418042965511738,
+    1,
+    1
+  ]
+}

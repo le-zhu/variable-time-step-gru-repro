@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "epochs": [
+    50,
+    50
+  ],
+  "rollback": null,
+  "model": "v1_raw_fixedgru_matched_duration",
+  "seed": 46
+}

@@ -1,0 +1,29 @@
+{
+  "id": "review_response:fixed_lr3:expcap_SS_lr0.015:seed43",
+  "collection": "review_response",
+  "material": "N87",
+  "variant": "expcap",
+  "paper_name": "RateGRU-EC",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 43,
+  "lr12": 0.001,
+  "lr3": 0.015,
+  "best_epoch": 121,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.01846492611661848,
+    0.01846492611661848
+  ],
+  "validation_full_mean": 0.02896182125317587,
+  "holdout_suffix_mean": null,
+  "is_seed_selected": false,
+  "purpose": "Response Table R1 fixed seed-42 lr3 check",
+  "sha256": "8512bd6d80c3ad6ac100b0298522e66142cc71edfba992d712e660848b63fe77"
+}

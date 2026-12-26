@@ -1,0 +1,28 @@
+{
+  "id": "n87:hc_nf_SS:seed45",
+  "collection": "n87",
+  "material": "N87",
+  "variant": "hc_nf",
+  "paper_name": "RateGRU-HC-NF",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 45,
+  "lr12": 0.001,
+  "lr3": 0.01,
+  "best_epoch": 83,
+  "parameters": 15681,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.01846492611661848,
+    0.01846492611661848
+  ],
+  "validation_full_mean": 0.03705435447486429,
+  "holdout_suffix_mean": 0.03409019699888887,
+  "is_seed_selected": true,
+  "sha256": "8d5959be796ff3bbb5ccbf681d793e43006280a79d2a1a7f3157c6c7626f9ca3"
+}

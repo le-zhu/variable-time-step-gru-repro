@@ -1,0 +1,31 @@
+{
+  "status": "failed",
+  "reason": "zero_updates_after_rollback",
+  "phase": 3,
+  "stopped_epoch": 21,
+  "lr3": 0.05,
+  "rollback": {
+    "phase": 3,
+    "epoch": 11,
+    "restored_epoch": 9,
+    "old_lr": 0.05000000074505806,
+    "new_lr": 0.02500000037252903
+  },
+  "best_epoch": 19,
+  "best_validation": 0.05435745820660255,
+  "group": "seed44/globalexp_SS",
+  "seed": 44,
+  "model": "globalexp",
+  "scheme": "SS",
+  "material": "78",
+  "scales": [
+    0.0,
+    0.0,
+    48.136797949195994,
+    0.08690578999171947,
+    15.075439757698192,
+    18.387759369143527,
+    0.018013851313014435,
+    0.018013851313014435
+  ]
+}

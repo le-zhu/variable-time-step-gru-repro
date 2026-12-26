@@ -1,0 +1,31 @@
+{
+  "status": "failed",
+  "reason": "zero_updates_after_rollback",
+  "phase": 3,
+  "stopped_epoch": 4,
+  "lr3": 0.07,
+  "rollback": {
+    "phase": 3,
+    "epoch": 2,
+    "restored_epoch": 1,
+    "old_lr": 0.07000000029802322,
+    "new_lr": 0.03500000014901161
+  },
+  "best_epoch": 1,
+  "best_validation": 125.48853765868839,
+  "group": "seed45/dtscaled_MM",
+  "seed": 45,
+  "model": "dtscaled",
+  "scheme": "MM",
+  "material": "N87",
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.1111111111111111,
+    0.1111111111111111
+  ]
+}

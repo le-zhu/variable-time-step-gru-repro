@@ -1,0 +1,28 @@
+{
+  "id": "n87:hc_original_SS:seed44",
+  "collection": "n87",
+  "material": "N87",
+  "variant": "hc_original",
+  "paper_name": "RateGRU-HC-Orig",
+  "scheme": "SS",
+  "training_grid": "fixed",
+  "seed": 44,
+  "lr12": 0.001,
+  "lr3": 0.005,
+  "best_epoch": 85,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592334177400632,
+    15.141145035565673,
+    18.418042965511738,
+    0.018526502271210506,
+    0.018526502271210506
+  ],
+  "validation_full_mean": 0.038769344308079,
+  "holdout_suffix_mean": 0.03750069676193096,
+  "is_seed_selected": true,
+  "sha256": "44e05a7df25064d04a4dfbd3834405577ca845f5e747b6fc54ab3b257ff85d69"
+}

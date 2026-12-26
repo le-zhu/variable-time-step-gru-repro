@@ -1,0 +1,31 @@
+{
+  "status": "failed",
+  "reason": "zero_updates_after_rollback",
+  "phase": 3,
+  "stopped_epoch": 12,
+  "lr3": 0.02,
+  "rollback": {
+    "phase": 3,
+    "epoch": 6,
+    "restored_epoch": 2,
+    "old_lr": 0.019999999552965164,
+    "new_lr": 0.009999999776482582
+  },
+  "best_epoch": 9,
+  "best_validation": 0.07713109975079523,
+  "group": "seed42/fixed_fixed",
+  "seed": 42,
+  "model": "fixed",
+  "scheme": "fixed",
+  "material": "N87",
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592334177400632,
+    15.141145035565673,
+    18.418042965511738,
+    1,
+    1
+  ]
+}

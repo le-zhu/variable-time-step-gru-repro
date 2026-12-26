@@ -1,0 +1,12 @@
+{
+  "model": "globalexp",
+  "scheme": "SS",
+  "seed": 44,
+  "stage": "p3_0.015",
+  "status": "completed",
+  "lr3": 0.015,
+  "best_validation": 0.03020544022522589,
+  "best_epoch": 72,
+  "stopped_epoch": 84,
+  "rollback": null
+}

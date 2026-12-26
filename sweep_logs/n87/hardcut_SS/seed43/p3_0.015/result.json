@@ -1,0 +1,12 @@
+{
+  "model": "hardcut",
+  "scheme": "SS",
+  "seed": 43,
+  "stage": "p3_0.015",
+  "status": "completed",
+  "lr3": 0.015,
+  "best_validation": 0.02927720145020312,
+  "best_epoch": 117,
+  "stopped_epoch": 129,
+  "rollback": null
+}

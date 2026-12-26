@@ -1,0 +1,18 @@
+{
+  "status": "failed",
+  "reason": "zero_updates_after_rollback",
+  "phase": 3,
+  "stopped_epoch": 4,
+  "lr3": 0.01,
+  "rollback": {
+    "phase": 3,
+    "epoch": 3,
+    "restored_epoch": 2,
+    "old_lr": 0.009999999776482582,
+    "new_lr": 0.004999999888241291
+  },
+  "best_epoch": 2,
+  "best_validation": 3.353328666783438,
+  "model": "v1_raw_fixedgru_matched_duration",
+  "seed": 42
+}

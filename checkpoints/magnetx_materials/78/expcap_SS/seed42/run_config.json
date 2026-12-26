@@ -1,0 +1,28 @@
+{
+  "id": "magnetx_materials:78:expcap_SS:seed42",
+  "collection": "magnetx_materials",
+  "material": "78",
+  "variant": "expcap",
+  "paper_name": "RateGRU-EC",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 42,
+  "lr12": 0.001,
+  "lr3": 0.01,
+  "best_epoch": 82,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.136797949195994,
+    0.08690578999171947,
+    15.075439757698192,
+    18.387759369143527,
+    0.018013851313014435,
+    0.018013851313014435
+  ],
+  "validation_full_mean": 0.04045531415178982,
+  "holdout_suffix_mean": 0.04091962090773341,
+  "is_seed_selected": true,
+  "sha256": "15d1ab9f12db72330478c12367766cabdd45543a826b841534c52b1ec94f6b30"
+}

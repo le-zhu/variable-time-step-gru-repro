@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software or the released model weights, please cite the accompanying manuscript and software archive."
+title: "Variable-Time-Step GRU for Transient Magnetic Hysteresis Modeling"
+type: software
+version: 2.0.0
+license: MIT
+doi: 10.5281/zenodo.21906787
+repository-code: "https://github.com/le-zhu/variable-time-step-gru-repro"
+authors:
+  - family-names: Zhu
+    given-names: Le
+    affiliation: "College of Electrical Engineering, Zhejiang University, Hangzhou, China"
+  - family-names: Wang
+    given-names: Binhao
+    affiliation: "College of Electrical Engineering, Zhejiang University, Hangzhou, China"
+  - family-names: Zhang
+    given-names: Junming
+    affiliation: "College of Electrical Engineering, Zhejiang University, Hangzhou, China"
+  - family-names: Chen
+    given-names: Yenan
+    affiliation: "College of Electrical Engineering, Zhejiang University, Hangzhou, China"
+    email: yenanc@zju.edu.cn
+keywords:
+  - magnetic hysteresis
+  - transient modeling
+  - gated recurrent unit
+  - variable time step
+  - soft ferrite
+  - power electronics
+  - MagNetX
+  - MagNet Challenge 2

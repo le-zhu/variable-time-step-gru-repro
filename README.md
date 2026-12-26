@@ -1,219 +1,138 @@
-# Variable-Time-Step GRU for Magnetic Hysteresis
+# Variable-Time-Step GRU for Transient Magnetic Hysteresis Modeling
 
-> Reproducibility repository for the variable-time-step GRU manuscript.
+> Reproducibility package for the manuscript *Variable-Time-Step GRU for Transient Magnetic Hysteresis Modeling*.
 
-## Scope
+## Overview
 
-This repository contains the infrastructure-independent implementation, the
-selected paper configurations, and the released model weights for the
-variable-time-step GRU manuscript. Raw data and the manuscript itself are not
-included.
+This repository provides the model implementations, the released five-seed model weights, archived hyperparameter-search logs, multi-backend evaluation and single-core latency benchmarking scripts, and generators for all ten manuscript figures. Raw measurement data and external third-party baseline weights are not redistributed.
 
-The paper-to-code model names are:
+| Manuscript name | Variant tag | Parameters | Dot-product MACs / point |
+| --- | --- | ---: | ---: |
+| `RateGRU-HC` | `hardcut` | 15,873 | 15,632 |
+| `RateGRU-GE` | `globalexp` | 15,873 | 15,632 |
+| `RateGRU-EC` | `expcap` | 15,873 | 15,632 |
+| `DtScaledGRU` | `dtscaled` | 15,873 | 15,632 |
+| `DtInputGRU` | `dtinput` | 16,065 | 15,824 |
+| `ODE-RNN` | `ode` | 15,873 | 9,223 + 6,392 × NFE |
+| `FixedGRU` | `fixed` | 15,873 | 15,632 |
+| `FixedGRU-Dur` | `duration` | 15,873 | 15,632 |
+| `RateGRU-HC-32` | `hc32` | 5,153 | 5,008 |
+| `RateGRU-HC-NF` | `hc_nf` | 15,681 | 15,440 |
+| `RateGRU-HC-Orig` | `hc_original` | 15,873 | 15,632 |
 
-| Paper name | Code key |
-| --- | --- |
-| FixedGRU | `StandardGRU` |
-| DtInputGRU | `DtInputFixedGRU` |
-| DtScaledGRU | `DtScaledGRU` |
-| RateGRU | `SoftplusRateExpCapGRU` |
-| RateGRU-Orig | `SoftplusRateExpCapGRU`, trained on the original grid |
-| RateGRU-32 | `SoftplusRateExpCapGRUHidden32` |
-| RateGRU-NF | `SoftplusRateExpCapGRUNoH` |
-| HardCutRateGRU | `SoftplusRateHardcutGRU` |
-| GlobalExpRateGRU | `SoftplusRateGlobalExpGRU` |
+Version 2.0.0 expands the released weights, evaluation entry points, figure generators, and supplementary analysis scripts to cover five independent training seeds across N87, ten MagNetX soft ferrites, and official MagNet Challenge 2 test materials B-E (plus five Stage-3 fine-tuning seeds on small-sample Material A), together with the matched-duration `FixedGRU-Dur` and continuous-time `ODE-RNN` comparisons.
 
-Every model row of every results table in the manuscript has released weights.
-DtScaledGRU and RateGRU appear twice, once per time-step normalization scheme,
-so the checkpoint folders carry a `_max_step` suffix for the Max-step variant.
-RateGRU-32 and RateGRU-NF were called Hidden32 and No-H before the revision;
-their folders keep the old names.
-
-Version 1.1.0 follows the first revision of the manuscript: it adds the two
-models of the revised comparison, DtInputGRU and RateGRU-Orig, the scripts for
-the revised tables and figures, and `review_response/`, the code for the
-analyses carried out in response to the reviewers. Their results are reported
-in the response letter; the warmup-length test is also summarized in Section VI
-of the revised manuscript.
-
-## Current contents
-
-- Core model definitions, preprocessing, training, rollout, and evaluation
-- The checked single-run configurations for every released paper model
-- Thirteen N87 checkpoints: the seven of the controlled comparison and
-  structural ablation, and the six remaining rows of the normalization/limiter
-  ablation
-- Ten material-specific RateGRU checkpoints, each with its `run_config.json`
-- Checkpoint checksums and strict loading tests
-- Sanitized training logs for the paper-reported hyperparameter searches
-- Scripts for every reported metric: held-out and resampled sequence error,
-  core-loss error, and the sampling-interval experiments
-- Generators for all thirteen manuscript figures
-- `review_response/`: the analyses carried out in response to the reviewers,
-  including a zero-shot comparison with TimesFM-3
-
-## Layout
+## Repository layout
 
 ```text
-*.py                  core model, preprocessing, training, rollout, evaluation
-paper_experiments.py  the selected configuration of every released model
-checkpoints/          released weights, run configurations, and checksums
-scripts/              command entry points: train, verify, evaluate
-figures/              manuscript figure generators and their shared style
-sweep_logs/           sanitized per-run training logs of the two paper searches
-review_response/      analyses carried out in response to the reviewers
-tests/                loading, configuration, and archive-consistency checks
-data/                 format description only; no data ships here
+rategru/          portable inference models, physical cache loader, features, and metrics
+training/         CUDA-only FP32 fused recurrent training kernels and three-stage trainer
+benchmarks/       optional single-core FP32 JAX CPU latency benchmarks (Tables III, VII, VIII)
+scripts/          command entry points: data preparation, checkpoint verification, Tables II-VII, training
+figures/          generators for all ten manuscript figures (8 pt native print dimensions)
+checkpoints/      released five-seed pure state_dict weights, run configurations, and SHA-256 manifest
+sweep_logs/       archived per-branch training and validation-selection logs across the 13-point lr3 grid
+review_response/  supplementary analysis scripts (Tables R1-R3, R5, and warmup sensitivity)
+data/             expected raw MagNetX and MagNet Challenge 2 file layout documentation
+tests/            automated verification tests (checksums, strict loading, forward parity, log hygiene)
 ```
 
-## Not included
+## Execution backends: inference vs. training
 
-- Training or evaluation data
-- Server controllers, credentials, logs, or local machine paths
-- The manuscript source or PDF
+- **Inference, evaluation, and plotting (`rategru/`, `scripts/`, `figures/`, `benchmarks/`)**:
+  All accuracy evaluations and figure generators run out of the box in standard PyTorch (`--backend pytorch`) on **CPU or CUDA GPU** across Windows, Linux, and macOS without compiling custom C++/CUDA extensions. On machines with an NVIDIA GPU, passing `--backend cuda_fused` optionally accelerates large batch rollouts using the fused CUDA rollout kernels, and `benchmarks/` provides the single-core FP32 JAX/XLA latency harness used for Tables III, VII, and VIII.
+- **Training (`training/`, `scripts/train_experiment.py`)**:
+  Retraining uses custom FP32 fused CUDA kernels (`cell.cu`, `ode_flow.cu`, `ode_reverse.cu`, `ode_euler.cu`) to accelerate multi-seed recurrent backpropagation while implementing the same FP32 recurrent equations. Retraining therefore requires an **NVIDIA CUDA GPU** (compiled automatically via PyTorch's bundled NVRTC on Windows or `nvcc` on Linux).
 
-## Platform and cost
-
-The repository is about 5 MB unpacked and 2.5 MB compressed. It is pure Python
-and runs on Windows, Linux, and macOS; every command below was run on Windows 11
-with Python 3.12.0 and the pinned versions in `requirements.txt`, which are also
-the versions in which the released checkpoints were loaded and verified. A CUDA
-GPU is used
-when PyTorch reports one and the CPU is used otherwise, so no GPU is required.
-Recomputing one reported metric takes under a minute; the verification commands
-below take seconds. Retraining a configuration runs the full three-stage
-schedule of 50 + 50 + 150 epochs and is the only step that wants a GPU.
-
-## Data source
-
-The measurements are the MagNetX transient hysteresis dataset (Kwon et al.,
-APEC 2025, doi:10.1109/APEC48143.2025.10977252). The same measurements are also
-distributed with the MagNet Challenge 2025
-(<https://github.com/minjiechen/magnetchallenge-2>) under a different directory
-layout, so check the file naming below before pointing a script at a download.
-
-## Expected data layout
-
-Supply one directory per material. Each sample set is represented by three CSV
-files with matching identifiers:
-
-```text
-N87_001_B.csv
-N87_001_H.csv
-N87_001_T.csv
-N87_002_B.csv
-N87_002_H.csv
-N87_002_T.csv
-```
-
-See `data/README.md` for the row format and split behavior.
-
-## Reproduce one selected configuration
+## Quick verification (no dataset required)
 
 ```powershell
 python -m pip install -r requirements.txt
-python scripts/run_paper_experiment.py `
-  --experiment n87_rategru `
-  --input-dir C:\path\to\raw\N87
-```
-
-Use `python scripts/run_paper_experiment.py --help` to list all thirteen N87 and
-ten material-specific experiment identifiers. Outputs are written below `runs/`.
-
-The entry point fixes the sequence split seed, preprocessing mode, three-stage
-schedule, selected learning rates, and gradient-clipping threshold, and writes
-the resolved configuration into the run directory before training starts.
-
-This command retrains the already-selected configuration. It does not rerun the
-historical hyperparameter sweep that selected that configuration.
-
-## Verify released weights
-
-```powershell
-python scripts/verify_checkpoints.py
+python -m scripts.verify_checkpoints
 python -m pytest -q
 ```
 
-The paper sweep evidence is indexed by `sweep_logs/manifest.csv`. It is split
-into `controlled_n87/`, the common-protocol search behind the model comparison,
-and `ten_materials/`, the wider per-material search, because the manuscript
-states a different scan rule for each. Together they hold 239 per-run training
-logs and sanitized configurations; no server controller output or machine path
-is included. `sweep_logs/COVERAGE.md` maps both folders onto the search rules
-stated in the manuscript.
+These commands verify the SHA-256 checksums, `run_config.json` metadata, parameter counts, and strict PyTorch `state_dict` loading of all 269 released checkpoints (245 manuscript checkpoints across five seeds plus 24 supplementary checkpoints), and check the sweep manifest and branch counts in `sweep_logs/`.
 
-## Recompute a reported metric
+## Prepare physical data caches
 
-Every command below takes a released checkpoint and a processed split, so none
-of them retrains anything.
+Download the public MagNetX and MagNet Challenge 2 CSV/HDF5 releases via the official benchmark repository (<https://github.com/minjiechen/magnetchallenge-2>; MagNetX dataset paper: `doi:10.1109/APEC48143.2025.10977252`); see `data/README.md` for directory layout details. Build an immutable physical cache once per material:
 
 ```powershell
-# Held-out sequence error
-python scripts/evaluate_checkpoint.py --checkpoint n87:rategru `
-  --processed-data-dir runs\SoftplusRateExpCapGRU\data\paper_n87_rategru_data
-
-# Held-out and resampled sequence error, the "Test" and "ResTest" columns
-python scripts/evaluate_resampled_holdout.py --checkpoint material:3C94 `
-  --processed-data-dir <processed split for 3C94>
-
-# Core-loss error, the "epsilon_W" columns
-python scripts/evaluate_core_loss.py --checkpoint material:3C94 `
-  --processed-data-dir <processed split for 3C94>
+python -m scripts.prepare_data --material N87 --input-dir data/raw/N87 --output-dir data/caches/N87
 ```
 
-## Sampling-interval experiments
+## Recompute manuscript tables
 
-These reproduce the nonuniform-grid and downsampling results. They read the
-released N87 checkpoints and a processed N87 split, which the commands below
-expect at `data/N87_processed`.
+Every command below evaluates the released five-seed checkpoints without retraining (`--backend auto` selects fused CUDA when available on a GPU and portable PyTorch otherwise; pass `--backend pytorch --device cpu` to force pure CPU execution):
 
 ```powershell
-# Nonuniform grids (Table V): every resampled frequency group, random steps
-# up to the group's training factor, four seeds, original-grid comparison
-python -m scripts.evaluate_random_interval_groups --checkpoint n87:rategru `
-  --processed-data-dir data\N87_processed
+# Table II: N87 Validation, 16 MHz Test, and Resampled Test errors (RMS-slope and Max-step)
+python -m scripts.reproduce_table2 --cache-dir data/caches/N87
 
-# Downsampling of the longest sequences
-python -m scripts.evaluate_n87_longest_downsample `
-  --output-dir results\n87_longest_downsample_rategru
+# Table III (errors): N87 80 and 50 kHz uniform downsampling (1x to 32x)
+python -m scripts.reproduce_table3 --cache-dir data/caches/N87
 
-# Frequency-group sampling diagnostics; add --copy-to-paper for the figure
-python -m scripts.evaluate_n87_frequency_groups
+# Table IV: N87 per-frequency 1x, resampled rx, and 1-r random nonuniform grids
+python -m scripts.reproduce_table4 --cache-dir data/caches/N87
+
+# Table V: Ten MagNetX soft ferrites x three RateGRU limiters (five seeds each)
+python -m scripts.reproduce_table5 --cache-root data/caches
+
+# Table VI: N87 training-grid, physical-duration, and structural ablations
+python -m scripts.reproduce_table6 --cache-dir data/caches/N87
+
+# Table VII (RateGRU-HC errors): Official MagNet Challenge 2 Materials A-E (SRE and NERE)
+python -m scripts.reproduce_table7 --official-data-root data/raw/mc2
 ```
 
-The first two finish in minutes; `figures/README.md` gives the commands for
-the revised Fig. 8 (DtInputGRU added) and Fig. 11. The third sweeps every frequency group under
-both up- and downsampling for two models and took about an hour on one GPU.
+For the single-core FP32 CPU latency columns in Tables III, VII (`RateGRU-HC`), and VIII, see `benchmarks/README.md`. For the supplementary tables and diagnostics (Tables R1, R2, R3, R5, and warmup sensitivity), see `review_response/README.md`.
 
-## Figures
+## Generate manuscript figures
 
-`figures/README.md` maps every manuscript figure to the script that draws it and
-gives the commands. Six figures need nothing but the repository, the five
-schematics and the literature comparison:
+Five figures require no dataset:
 
 ```powershell
-python -m figures.plot_model_overview
-python -m figures.plot_data_processing_pipeline
-python -m figures.plot_three_stage_training
-python -m figures.plot_limiter_function_comparison
-python -m figures.plot_update_regimes
-python -m figures.plot_ten_material_comparison
+# Figs. 2, 3, 4, 5, and 6
+python -m figures.generate_schematics
 ```
 
-The rest read a released checkpoint, a processed split, or the CSV written by a
-sampling-interval or cross-material evaluation run. Two of them are drawn by the sampling-interval scripts in
-`scripts/`, because the pass that computes the reported numbers also renders the
-figure. All output goes to `figures/output/`, which is not tracked.
+The remaining five figures read the N87 physical cache and released checkpoints:
 
-## License
+```powershell
+# Fig. 1: Transient B-H prediction task overview
+python -m figures.plot_fig1_task_overview --cache-dir data/caches/N87
 
-MIT, in `LICENSE`. It covers everything released here: the code, the released
-checkpoints, and the archived training logs. Third-party software used by
-`review_response/timesfm3/` is not included: the TimesFM source code is
-Apache-2.0, and the TimesFM-3 weights, which that folder downloads, are under
-the TimesFM Non-Commercial License.
+# Figs. 7, 8, and 10: Representative uniform (16x/32x), random nonuniform (1-9), and initial-sync waveforms
+python -m figures.plot_fig7_8_10_waveforms --cache-dir data/caches/N87
 
-## Contact
+# Fig. 9: Five-seed N87 50 kHz update-coefficient diagnostics across 1..30x downsampling
+python -m figures.plot_fig9_update_diagnostics --cache-dir data/caches/N87
+```
 
-Yenan Chen (yenanc@zju.edu.cn), corresponding author, College of Electrical
-Engineering, Zhejiang University, Hangzhou 310027, China.
+All generated vector PDFs are written to `figures/output/`.
+
+## Retrain a configuration (CUDA GPU required)
+
+```powershell
+python -m scripts.train_experiment `
+  --cache-dir data/caches/N87 `
+  --output-dir runs/n87_rategru_hc_seed42 `
+  --variant hardcut `
+  --scheme SS `
+  --seed 42
+```
+
+See `training/README.md` for single-`lr3` and Stage-3 transfer options.
+
+## Statistical conventions
+
+- On the ten MagNetX materials and official Materials B-E, sequence-level splits use `numpy.random.default_rng(42)` (80% train / 10% validation / 10% held-out test), decoupled from training seeds `{42, 43, 44, 45, 46}`; small-sample Material A holds out 2 validation sequences per frequency group (91 train / 14 validation).
+- Held-out test sequence error is the relative RMS error of physical $H(t)$ in A/m over the unknown suffix ($c_k \ge 100$ in Tables II-VI, or following the official prefix lengths in Table VII); 95th percentiles (`P95`) use the Hazen quantile convention (`method="hazen"`), and five-seed `mean ± SD` entries use the unbiased sample standard deviation (`ddof=1`).
+- Small numerical differences may occur across hardware platforms and inference backends due to floating-point arithmetic order. These differences can be amplified during long closed-loop autoregressive rollouts, particularly under coarse-grid ($16\times$/$32\times$) extrapolation.
+
+## License and contact
+
+Released under the MIT License (`LICENSE`).
+
+Corresponding author: Yenan Chen (`yenanc@zju.edu.cn`), College of Electrical Engineering, Zhejiang University, Hangzhou 310027, China.

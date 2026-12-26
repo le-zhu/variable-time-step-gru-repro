@@ -1,0 +1,31 @@
+{
+  "status": "failed",
+  "reason": "zero_updates_after_rollback",
+  "phase": 3,
+  "stopped_epoch": 19,
+  "lr3": 0.05,
+  "rollback": {
+    "phase": 3,
+    "epoch": 6,
+    "restored_epoch": 2,
+    "old_lr": 0.05000000074505806,
+    "new_lr": 0.02500000037252903
+  },
+  "best_epoch": 14,
+  "best_validation": 0.09438931820991119,
+  "group": "seed43/expcap_SS",
+  "seed": 43,
+  "model": "expcap",
+  "scheme": "SS",
+  "material": "N30",
+  "scales": [
+    0.0,
+    0.0,
+    47.29839958699019,
+    0.07467778731765054,
+    10.140912535043679,
+    18.382270265472336,
+    0.024773421697587575,
+    0.024773421697587575
+  ]
+}

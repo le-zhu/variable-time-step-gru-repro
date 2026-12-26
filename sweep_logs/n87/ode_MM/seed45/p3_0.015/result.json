@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "lr3": 0.015,
+  "best_validation": 0.9971053630562645,
+  "best_epoch": 2,
+  "stopped_epoch": 14,
+  "rollback": null,
+  "group": "seed45/ode_MM",
+  "seed": 45,
+  "model": "ode",
+  "scheme": "MM",
+  "material": "N87",
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.1111111111111111,
+    0.1111111111111111
+  ]
+}

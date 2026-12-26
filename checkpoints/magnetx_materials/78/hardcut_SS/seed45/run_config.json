@@ -1,0 +1,28 @@
+{
+  "id": "magnetx_materials:78:hardcut_SS:seed45",
+  "collection": "magnetx_materials",
+  "material": "78",
+  "variant": "hardcut",
+  "paper_name": "RateGRU-HC",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 45,
+  "lr12": 0.001,
+  "lr3": 0.005,
+  "best_epoch": 77,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.136797949195994,
+    0.08690578999171947,
+    15.075439757698192,
+    18.387759369143527,
+    0.018013851313014435,
+    0.018013851313014435
+  ],
+  "validation_full_mean": 0.04086971841405021,
+  "holdout_suffix_mean": 0.04121195330760622,
+  "is_seed_selected": true,
+  "sha256": "89708b62ba950c1afb0321c17dc756ddf87f23e72d78fec1af03ddda09f05d2f"
+}

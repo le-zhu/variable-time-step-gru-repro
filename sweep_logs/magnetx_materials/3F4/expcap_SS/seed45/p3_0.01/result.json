@@ -1,0 +1,33 @@
+{
+  "case": "H64_V1_expcap_SS",
+  "stage": "p3_0.010",
+  "seed": 45,
+  "scaling": {
+    "mean_b": 0.0,
+    "mean_h": 0.0,
+    "mean_t": 48.50788288288288,
+    "scale_b": 0.056953379885358056,
+    "scale_h": 45.016538595176044,
+    "scale_t": 18.37417476297966,
+    "input_per_16mhz_tick": 0.026575437692907367,
+    "update_per_16mhz_tick": 0.026575437692907367
+  },
+  "runtime": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "precision": "float32",
+    "tf32": false
+  },
+  "status": "completed",
+  "lr3": 0.01,
+  "best_validation": 0.02207946693692524,
+  "best_epoch": 93,
+  "stopped_epoch": 105,
+  "rollback": {
+    "phase": 3,
+    "epoch": 21,
+    "restored_epoch": 17,
+    "old_lr": 0.009999999776482582,
+    "new_lr": 0.004999999888241291
+  }
+}

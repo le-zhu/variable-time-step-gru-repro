@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "lr3": 0.0015,
+  "best_validation": 0.04957339666089567,
+  "best_epoch": 37,
+  "stopped_epoch": 49,
+  "rollback": null,
+  "group": "seed46/globalexp_SS",
+  "seed": 46,
+  "model": "globalexp",
+  "scheme": "SS",
+  "material": "3C94",
+  "scales": [
+    0.0,
+    0.0,
+    48.219901572440286,
+    0.08496062932328159,
+    12.942845201972608,
+    18.63242720888922,
+    0.016948739749607117,
+    0.016948739749607117
+  ]
+}

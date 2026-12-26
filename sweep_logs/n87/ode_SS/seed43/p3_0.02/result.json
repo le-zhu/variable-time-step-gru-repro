@@ -1,0 +1,12 @@
+{
+  "model": "ode",
+  "scheme": "SS",
+  "seed": 43,
+  "stage": "p3_0.02",
+  "status": "completed",
+  "lr3": 0.02,
+  "best_validation": 0.1281600664151887,
+  "best_epoch": 39,
+  "stopped_epoch": 51,
+  "rollback": null
+}

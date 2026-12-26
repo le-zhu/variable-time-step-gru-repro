@@ -1,0 +1,12 @@
+{
+  "model": "hardcut",
+  "scheme": "MM",
+  "seed": 44,
+  "stage": "p3_0.02",
+  "status": "completed",
+  "lr3": 0.02,
+  "best_validation": 0.07757030070288894,
+  "best_epoch": 3,
+  "stopped_epoch": 15,
+  "rollback": null
+}

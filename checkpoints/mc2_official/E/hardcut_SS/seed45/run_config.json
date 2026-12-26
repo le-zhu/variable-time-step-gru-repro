@@ -1,0 +1,29 @@
+{
+  "id": "mc2_official:E:hardcut_SS:seed45",
+  "collection": "mc2_official",
+  "material": "E",
+  "variant": "hardcut",
+  "paper_name": "RateGRU-HC",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 45,
+  "lr12": 0.001,
+  "lr3": 0.015,
+  "best_epoch": 80,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    45.13767694395967,
+    0.08585535047140697,
+    8.006889501682595,
+    18.64080445488274,
+    0.02084192534029449,
+    0.02084192534029449
+  ],
+  "validation_full_mean": 0.04075920582396088,
+  "holdout_suffix_mean": 0.03997491033146192,
+  "is_seed_selected": true,
+  "sha256": "8f59d542f443a8bdbbd862a51d0e821be3f1fe2a3962b265deff7734424e0d85",
+  "is_material_validation_best": false
+}

@@ -1,0 +1,54 @@
+{
+  "status": "completed",
+  "lr3": 0.05,
+  "init_val": {
+    "full": {
+      "mean": 0.2684926390647888,
+      "p95": 0.6367790877819062,
+      "rows": 14,
+      "finite_rows": 14
+    },
+    "prefix": {
+      "mean": 0.2316203753330878,
+      "p95": 0.6823208034038544,
+      "rows": 14,
+      "finite_rows": 14
+    },
+    "suffix": {
+      "mean": 0.26816934666463305,
+      "p95": 0.6333151668310165,
+      "rows": 14,
+      "finite_rows": 14
+    }
+  },
+  "best_validation": 0.09654226579836436,
+  "best_epoch": 601,
+  "stopped_epoch": 721,
+  "final_lr": 0.0003906250058207661,
+  "rollback": {
+    "phase": 3,
+    "epoch": 7,
+    "restored_epoch": 1,
+    "old_lr": 0.05000000074505806,
+    "new_lr": 0.02500000037252903
+  },
+  "group": "best77_a_scale_10x/seed46",
+  "mode": "best77",
+  "source_material": "77",
+  "source_seed": 44,
+  "seed": 46,
+  "model": "hardcut",
+  "scheme": "SS",
+  "material": "A",
+  "scales": [
+    0.0,
+    0.0,
+    48.84615384615385,
+    0.12211516576560075,
+    19.015794355566552,
+    18.278626849214213,
+    0.011382608702115738,
+    0.011382608702115738
+  ],
+  "elapsed_sec": 53.23
+}

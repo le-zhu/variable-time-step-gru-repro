@@ -1,0 +1,29 @@
+{
+  "id": "review_response:fixed_lr3:dtinput_SS_lr0.015:seed44",
+  "collection": "review_response",
+  "material": "N87",
+  "variant": "dtinput",
+  "paper_name": "DtInputGRU",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 44,
+  "lr12": 0.001,
+  "lr3": 0.015,
+  "best_epoch": 37,
+  "parameters": 16065,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.01846492611661848,
+    0.01846492611661848
+  ],
+  "validation_full_mean": 0.043059287542546676,
+  "holdout_suffix_mean": null,
+  "is_seed_selected": false,
+  "purpose": "Response Table R1 fixed seed-42 lr3 check",
+  "sha256": "d4a7ea47531cf3671d59b2b64c9593117a062f995432906feb85b2fc736e8c48"
+}

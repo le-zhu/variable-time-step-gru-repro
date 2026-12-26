@@ -1,0 +1,31 @@
+{
+  "status": "failed",
+  "reason": "zero_updates_after_rollback",
+  "phase": 3,
+  "stopped_epoch": 11,
+  "lr3": 0.0015,
+  "rollback": {
+    "phase": 3,
+    "epoch": 4,
+    "restored_epoch": 1,
+    "old_lr": 0.001500000013038516,
+    "new_lr": 0.000750000006519258
+  },
+  "best_epoch": 6,
+  "best_validation": 0.9994442340497646,
+  "group": "seed44/ode_MM",
+  "seed": 44,
+  "model": "ode",
+  "scheme": "MM",
+  "material": "N87",
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.1111111111111111,
+    0.1111111111111111
+  ]
+}

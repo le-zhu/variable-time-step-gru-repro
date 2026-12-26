@@ -1,0 +1,28 @@
+{
+  "id": "n87:expcap_SS:seed44",
+  "collection": "n87",
+  "material": "N87",
+  "variant": "expcap",
+  "paper_name": "RateGRU-EC",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 44,
+  "lr12": 0.001,
+  "lr3": 0.01,
+  "best_epoch": 89,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.01846492611661848,
+    0.01846492611661848
+  ],
+  "validation_full_mean": 0.028115886587776615,
+  "holdout_suffix_mean": 0.02680926044264027,
+  "is_seed_selected": true,
+  "sha256": "22e71c5773898e96546ca5bc0ed86d855a8aa7650ef7a69dfebf9eb67b980877"
+}

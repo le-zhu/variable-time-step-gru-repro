@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "lr3": 0.007,
+  "best_validation": 0.03581068661834965,
+  "best_epoch": 42,
+  "stopped_epoch": 54,
+  "rollback": null,
+  "group": "seed46/fixed_fixed",
+  "seed": 46,
+  "model": "fixed",
+  "scheme": "fixed",
+  "material": "N87",
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592334177400632,
+    15.141145035565673,
+    18.418042965511738,
+    1,
+    1
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "n87:globalexp_SS:seed46",
+  "collection": "n87",
+  "material": "N87",
+  "variant": "globalexp",
+  "paper_name": "RateGRU-GE",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 46,
+  "lr12": 0.001,
+  "lr3": 0.02,
+  "best_epoch": 85,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.01846492611661848,
+    0.01846492611661848
+  ],
+  "validation_full_mean": 0.029409014660507608,
+  "holdout_suffix_mean": 0.028188957846786274,
+  "is_seed_selected": true,
+  "sha256": "7e2afbc45c6fda4406a176a9dbd5776c0e25beefb9c50330211d5e462e85f73c"
+}

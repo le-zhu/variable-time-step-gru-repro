@@ -1,0 +1,12 @@
+{
+  "model": "ode",
+  "scheme": "MM",
+  "seed": 45,
+  "stage": "p12",
+  "status": "completed",
+  "epochs": [
+    50,
+    50
+  ],
+  "rollback": null
+}

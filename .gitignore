@@ -1,67 +1,20 @@
-# Python caches and test output
 __pycache__/
 *.py[cod]
+*.so
+*.pyd
+*.cubin
 .pytest_cache/
-.coverage
-htmlcov/
-
-# Environments and local configuration
-.venv/
-venv/
-env/
-.env
-.env.*
-!.env.example
-
-# Editors and operating-system files
+.ruff_cache/
 .vscode/
-.idea/
-.DS_Store
-Thumbs.db
+build/
+dist/
+*.egg-info/
 
-# Local runs and generated artifacts
+# Local data caches, generated outputs, and local training runs
+data/caches/
+data/raw/
 runs/
-logs/
-tmp/
 results/
 figures/output/
-*.log
-*.zip
-*.tar
-*.tar.gz
-
-# Data stays outside Git; the selected paper checkpoints are released below
-data/*
-!data/README.md
-checkpoints/*
-!checkpoints/README.md
-!checkpoints/manifest.json
-!checkpoints/n87_paper_models/
-!checkpoints/n87_paper_models/**
-!checkpoints/ten_material_rategru/
-!checkpoints/ten_material_rategru/**
-*.npy
-*.npz
-*.h5
-*.hdf5
-*.pt
-*.pth
-*.ckpt
-*.pkl
-
-# Third-party TimesFM-3 weights (non-commercial license); fetched by
-# review_response/timesfm3/download_model.py, never committed
-review_response/timesfm3/model/
-review_response/timesfm3/.venv/
-
-# Explicitly retain only the selected release checkpoints
-!checkpoints/n87_paper_models/**/*.pth
-!checkpoints/ten_material_rategru/**/*.pth
-
-# Credentials and private keys
-*password*
-*credential*
-*.pem
-*.key
-id_rsa*
-id_ed25519*
+*.tmp
+*.partial*

@@ -1,0 +1,28 @@
+{
+  "id": "n87:hardcut_MM:seed44",
+  "collection": "n87",
+  "material": "N87",
+  "variant": "hardcut",
+  "paper_name": "RateGRU-HC",
+  "scheme": "MM",
+  "training_grid": "resampled",
+  "seed": 44,
+  "lr12": 0.001,
+  "lr3": 0.03,
+  "best_epoch": 94,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.1111111111111111,
+    0.1111111111111111
+  ],
+  "validation_full_mean": 0.029731279667422564,
+  "holdout_suffix_mean": 0.02878836512087027,
+  "is_seed_selected": true,
+  "sha256": "2cc7203c22e363931d1be51acaf271b70665e7a6ad9afdd88607585c2d226882"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "review_response:fixed_lr3:dtscaled_SS_lr0.03:seed44",
+  "collection": "review_response",
+  "material": "N87",
+  "variant": "dtscaled",
+  "paper_name": "DtScaledGRU",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 44,
+  "lr12": 0.001,
+  "lr3": 0.03,
+  "best_epoch": 108,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.01846492611661848,
+    0.01846492611661848
+  ],
+  "validation_full_mean": 0.03344721282469692,
+  "holdout_suffix_mean": null,
+  "is_seed_selected": false,
+  "purpose": "Response Table R1 fixed seed-42 lr3 check",
+  "sha256": "481041f8ec7d85dbacdb940eee520688fbfd17487a3bb0e3829cbebef5fcc3db"
+}

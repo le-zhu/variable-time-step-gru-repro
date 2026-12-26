@@ -1,0 +1,28 @@
+{
+  "id": "n87:duration:seed44",
+  "collection": "n87",
+  "material": "N87",
+  "variant": "duration",
+  "paper_name": "FixedGRU-Dur",
+  "scheme": "fixed",
+  "training_grid": "fixed",
+  "seed": 44,
+  "lr12": 0.001,
+  "lr3": 0.01,
+  "best_epoch": 115,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592334177400632,
+    15.141145035565673,
+    18.418042965511738,
+    1.0,
+    1.0
+  ],
+  "validation_full_mean": 0.029541532663387687,
+  "holdout_suffix_mean": 0.028593951667836976,
+  "is_seed_selected": true,
+  "sha256": "c104a39eade0f3d37d9c5db3388b2ff82d397e68623687eabe977f15b55e10bb"
+}

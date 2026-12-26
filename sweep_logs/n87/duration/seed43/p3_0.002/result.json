@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "lr3": 0.002,
+  "best_validation": 0.03125939978630792,
+  "best_epoch": 150,
+  "stopped_epoch": 150,
+  "rollback": null,
+  "model": "v1_raw_fixedgru_matched_duration",
+  "seed": 43
+}

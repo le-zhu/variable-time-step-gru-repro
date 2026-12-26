@@ -1,0 +1,28 @@
+{
+  "id": "n87:fixed:seed42",
+  "collection": "n87",
+  "material": "N87",
+  "variant": "fixed",
+  "paper_name": "FixedGRU",
+  "scheme": "fixed",
+  "training_grid": "fixed",
+  "seed": 42,
+  "lr12": 0.001,
+  "lr3": 0.01,
+  "best_epoch": 64,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592334177400632,
+    15.141145035565673,
+    18.418042965511738,
+    1.0,
+    1.0
+  ],
+  "validation_full_mean": 0.03904629737274643,
+  "holdout_suffix_mean": 0.037798897319670524,
+  "is_seed_selected": true,
+  "sha256": "c364cae9a58de3bfe2463f4ab3a2a1a7ebcf00f565f889652a6a664612c45dd4"
+}

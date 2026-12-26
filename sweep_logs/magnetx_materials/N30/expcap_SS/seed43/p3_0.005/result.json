@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "lr3": 0.005,
+  "best_validation": 0.05028554927865582,
+  "best_epoch": 79,
+  "stopped_epoch": 91,
+  "rollback": null,
+  "group": "seed43/expcap_SS",
+  "seed": 43,
+  "model": "expcap",
+  "scheme": "SS",
+  "material": "N30",
+  "scales": [
+    0.0,
+    0.0,
+    47.29839958699019,
+    0.07467778731765054,
+    10.140912535043679,
+    18.382270265472336,
+    0.024773421697587575,
+    0.024773421697587575
+  ]
+}

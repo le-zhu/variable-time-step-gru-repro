@@ -1,0 +1,18 @@
+{
+  "model": "dtinput",
+  "scheme": "SS",
+  "seed": 46,
+  "stage": "p3_0.02",
+  "status": "completed",
+  "lr3": 0.02,
+  "best_validation": 0.042511245993562014,
+  "best_epoch": 60,
+  "stopped_epoch": 72,
+  "rollback": {
+    "phase": 3,
+    "epoch": 10,
+    "restored_epoch": 4,
+    "old_lr": 0.009999999776482582,
+    "new_lr": 0.004999999888241291
+  }
+}

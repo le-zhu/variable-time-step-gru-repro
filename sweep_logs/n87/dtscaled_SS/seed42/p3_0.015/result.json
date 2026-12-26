@@ -1,0 +1,12 @@
+{
+  "model": "dtscaled",
+  "scheme": "SS",
+  "seed": 42,
+  "stage": "p3_0.015",
+  "status": "completed",
+  "lr3": 0.015,
+  "best_validation": 0.03354394194078436,
+  "best_epoch": 97,
+  "stopped_epoch": 109,
+  "rollback": null
+}

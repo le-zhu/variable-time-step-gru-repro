@@ -1,0 +1,28 @@
+{
+  "id": "n87:dtinput_SS:seed43",
+  "collection": "n87",
+  "material": "N87",
+  "variant": "dtinput",
+  "paper_name": "DtInputGRU",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 43,
+  "lr12": 0.001,
+  "lr3": 0.015,
+  "best_epoch": 42,
+  "parameters": 16065,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.01846492611661848,
+    0.01846492611661848
+  ],
+  "validation_full_mean": 0.0409105003993843,
+  "holdout_suffix_mean": 0.04020259653430057,
+  "is_seed_selected": true,
+  "sha256": "0049d5f0effcb13bbf1b4881113baf4f43d1344f74e286e75d772aa539196586"
+}

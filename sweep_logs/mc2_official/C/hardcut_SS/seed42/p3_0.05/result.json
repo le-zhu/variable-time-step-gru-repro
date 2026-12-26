@@ -1,0 +1,31 @@
+{
+  "status": "failed",
+  "reason": "zero_updates_after_rollback",
+  "phase": 3,
+  "stopped_epoch": 5,
+  "lr3": 0.05,
+  "rollback": {
+    "phase": 3,
+    "epoch": 3,
+    "restored_epoch": 1,
+    "old_lr": 0.05000000074505806,
+    "new_lr": 0.02500000037252903
+  },
+  "best_epoch": 4,
+  "best_validation": 4.2895661886403795,
+  "group": "seed42/hardcut_SS",
+  "seed": 42,
+  "model": "hardcut",
+  "scheme": "SS",
+  "material": "C",
+  "scales": [
+    0.0,
+    0.0,
+    47.6290675844806,
+    0.09423806295638831,
+    14.606504656854819,
+    18.447840752164232,
+    0.01716097982241879,
+    0.01716097982241879
+  ]
+}

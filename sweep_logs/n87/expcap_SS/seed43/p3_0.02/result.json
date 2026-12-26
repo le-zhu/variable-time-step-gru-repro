@@ -1,0 +1,12 @@
+{
+  "model": "expcap",
+  "scheme": "SS",
+  "seed": 43,
+  "stage": "p3_0.02",
+  "status": "completed",
+  "lr3": 0.02,
+  "best_validation": 0.029604711648871462,
+  "best_epoch": 103,
+  "stopped_epoch": 115,
+  "rollback": null
+}

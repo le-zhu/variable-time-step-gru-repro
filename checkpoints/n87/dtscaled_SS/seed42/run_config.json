@@ -1,0 +1,28 @@
+{
+  "id": "n87:dtscaled_SS:seed42",
+  "collection": "n87",
+  "material": "N87",
+  "variant": "dtscaled",
+  "paper_name": "DtScaledGRU",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 42,
+  "lr12": 0.001,
+  "lr3": 0.03,
+  "best_epoch": 116,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.01846492611661848,
+    0.01846492611661848
+  ],
+  "validation_full_mean": 0.03325274326483306,
+  "holdout_suffix_mean": 0.030785451912004307,
+  "is_seed_selected": true,
+  "sha256": "6f08787a4a7555ac1404578bf5b9e056cbad8c6a04ebf79b248fe6e6ef31396c"
+}

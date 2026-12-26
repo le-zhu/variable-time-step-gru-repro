@@ -1,0 +1,27 @@
+{
+  "case": "H64_V1_fixed_fixed",
+  "stage": "p3_0.001",
+  "seed": 42,
+  "scaling": {
+    "mean_b": 0.0,
+    "mean_h": 0.0,
+    "mean_t": 48.17682020802378,
+    "scale_b": 0.08592334177400632,
+    "scale_h": 15.141145035565673,
+    "scale_t": 18.418042965511738,
+    "input_per_16mhz_tick": 1,
+    "update_per_16mhz_tick": 1
+  },
+  "runtime": {
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "precision": "float32",
+    "tf32": false
+  },
+  "status": "completed",
+  "lr3": 0.001,
+  "best_validation": 0.045902505369294175,
+  "best_epoch": 63,
+  "stopped_epoch": 75,
+  "rollback": null
+}

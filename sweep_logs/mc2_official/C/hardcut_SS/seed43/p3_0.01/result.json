@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "lr3": 0.01,
+  "best_validation": 0.04201824397655281,
+  "best_epoch": 99,
+  "stopped_epoch": 111,
+  "rollback": null,
+  "group": "seed43/hardcut_SS",
+  "seed": 43,
+  "model": "hardcut",
+  "scheme": "SS",
+  "material": "C",
+  "scales": [
+    0.0,
+    0.0,
+    47.6290675844806,
+    0.09423806295638831,
+    14.606504656854819,
+    18.447840752164232,
+    0.01716097982241879,
+    0.01716097982241879
+  ]
+}

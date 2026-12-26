@@ -1,0 +1,28 @@
+{
+  "id": "n87:ode_MM:seed43",
+  "collection": "n87",
+  "material": "N87",
+  "variant": "ode",
+  "paper_name": "ODE-RNN",
+  "scheme": "MM",
+  "training_grid": "resampled",
+  "seed": 43,
+  "lr12": 0.001,
+  "lr3": 0.001,
+  "best_epoch": 15,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.1111111111111111,
+    0.1111111111111111
+  ],
+  "validation_full_mean": 0.08884632838395122,
+  "holdout_suffix_mean": 0.08829901999336778,
+  "is_seed_selected": true,
+  "sha256": "92f2aeb58d89c4fe49e1792ede3c5cf26e486b95b9dc8609402bdf87f2dd7480"
+}

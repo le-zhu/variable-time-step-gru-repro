@@ -1,0 +1,20 @@
+{
+  "model": "expcap",
+  "scheme": "MM",
+  "seed": 44,
+  "stage": "p3_0.015",
+  "status": "failed",
+  "reason": "zero_updates_after_rollback",
+  "phase": 3,
+  "stopped_epoch": 16,
+  "lr3": 0.015,
+  "rollback": {
+    "phase": 3,
+    "epoch": 7,
+    "restored_epoch": 5,
+    "old_lr": 0.014999999664723873,
+    "new_lr": 0.007499999832361937
+  },
+  "best_epoch": 13,
+  "best_validation": 0.04572207603565196
+}

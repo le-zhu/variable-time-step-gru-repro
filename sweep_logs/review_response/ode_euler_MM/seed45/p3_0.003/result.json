@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "lr3": 0.003,
+  "best_validation": 0.19826782865835313,
+  "best_epoch": 5,
+  "stopped_epoch": 17,
+  "rollback": {
+    "phase": 3,
+    "epoch": 4,
+    "restored_epoch": 1,
+    "old_lr": 0.003000000026077032,
+    "new_lr": 0.001500000013038516
+  },
+  "group": "seed45/ode_euler_MM",
+  "seed": 45,
+  "model": "ode_euler",
+  "scheme": "MM",
+  "material": "N87",
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.1111111111111111,
+    0.1111111111111111
+  ]
+}

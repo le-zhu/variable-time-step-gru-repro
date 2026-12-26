@@ -1,0 +1,28 @@
+{
+  "id": "magnetx_materials:3F4:globalexp_SS:seed45",
+  "collection": "magnetx_materials",
+  "material": "3F4",
+  "variant": "globalexp",
+  "paper_name": "RateGRU-GE",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 45,
+  "lr12": 0.001,
+  "lr3": 0.01,
+  "best_epoch": 101,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.50788288288288,
+    0.056953379885358056,
+    45.016538595176044,
+    18.37417476297966,
+    0.026575437692907367,
+    0.026575437692907367
+  ],
+  "validation_full_mean": 0.021256641723081334,
+  "holdout_suffix_mean": 0.02123469645409165,
+  "is_seed_selected": true,
+  "sha256": "d43f72b1829d16d544842770c012a9113473de1068ad8a49f3962077f5a8cd9c"
+}

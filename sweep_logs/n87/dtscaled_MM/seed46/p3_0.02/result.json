@@ -1,0 +1,18 @@
+{
+  "model": "dtscaled",
+  "scheme": "MM",
+  "seed": 46,
+  "stage": "p3_0.02",
+  "status": "completed",
+  "lr3": 0.02,
+  "best_validation": 0.0848146899958554,
+  "best_epoch": 13,
+  "stopped_epoch": 25,
+  "rollback": {
+    "phase": 3,
+    "epoch": 10,
+    "restored_epoch": 8,
+    "old_lr": 0.019999999552965164,
+    "new_lr": 0.009999999776482582
+  }
+}

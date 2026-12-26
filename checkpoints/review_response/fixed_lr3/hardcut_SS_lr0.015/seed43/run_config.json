@@ -1,0 +1,29 @@
+{
+  "id": "review_response:fixed_lr3:hardcut_SS_lr0.015:seed43",
+  "collection": "review_response",
+  "material": "N87",
+  "variant": "hardcut",
+  "paper_name": "RateGRU-HC",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 43,
+  "lr12": 0.001,
+  "lr3": 0.015,
+  "best_epoch": 117,
+  "parameters": 15873,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.01846492611661848,
+    0.01846492611661848
+  ],
+  "validation_full_mean": 0.02927720145020312,
+  "holdout_suffix_mean": null,
+  "is_seed_selected": false,
+  "purpose": "Response Table R1 fixed seed-42 lr3 check",
+  "sha256": "ef163ab19f5d7fbc8977182ae1652f1c0c0114b9cd6e3a47d031a14cba797586"
+}

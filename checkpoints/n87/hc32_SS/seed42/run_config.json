@@ -1,0 +1,28 @@
+{
+  "id": "n87:hc32_SS:seed42",
+  "collection": "n87",
+  "material": "N87",
+  "variant": "hc32",
+  "paper_name": "RateGRU-HC-32",
+  "scheme": "SS",
+  "training_grid": "resampled",
+  "seed": 42,
+  "lr12": 0.001,
+  "lr3": 0.03,
+  "best_epoch": 91,
+  "parameters": 5153,
+  "scales": [
+    0.0,
+    0.0,
+    48.17682020802378,
+    0.08592349982283887,
+    15.141105871896679,
+    18.418042965511738,
+    0.01846492611661848,
+    0.01846492611661848
+  ],
+  "validation_full_mean": 0.033587219647052836,
+  "holdout_suffix_mean": 0.03203591665298834,
+  "is_seed_selected": true,
+  "sha256": "377294871368a263a6235a4e7eec735e13d7d94706e08a1333df056c5307ee46"
+}
